@@ -29,3 +29,4 @@ C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.DataLayers\obj\Debug
 C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.DataLayers\obj\Debug\net8.0\refint\SV22T1020442.DataLayers.dll
 C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.DataLayers\obj\Debug\net8.0\SV22T1020442.DataLayers.pdb
 C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.DataLayers\obj\Debug\net8.0\ref\SV22T1020442.DataLayers.dll
+C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.DataLayers\obj\Debug\net8.0\SV22T1020442.DataLayers.sourcelink.json

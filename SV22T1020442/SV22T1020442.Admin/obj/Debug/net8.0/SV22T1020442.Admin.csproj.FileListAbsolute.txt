@@ -165,3 +165,4 @@ C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.Admin\obj\Debug\net8
 C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.Admin\obj\Debug\net8.0\SV22T1020442.Admin.pdb
 C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.Admin\obj\Debug\net8.0\SV22T1020442.Admin.genruntimeconfig.cache
 C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.Admin\obj\Debug\net8.0\ref\SV22T1020442.Admin.dll
+C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.Admin\obj\Debug\net8.0\SV22T1020442.Admin.sourcelink.json

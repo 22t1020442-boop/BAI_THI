@@ -1,12 +1,54 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Mac\\Home\\Documents\\LAPTRINHWEB\\SV22T1020442\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8BA83108-A16E-4C66-A4C7-84037F2E5348}|SV22T1020442.Admin\\SV22T1020442.Admin.csproj|c:\\mac\\home\\documents\\laptrinhweb\\sv22t1020442\\sv22t1020442.admin\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BA83108-A16E-4C66-A4C7-84037F2E5348}|SV22T1020442.Admin\\SV22T1020442.Admin.csproj|solutionrelative:sv22t1020442.admin\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8BA83108-A16E-4C66-A4C7-84037F2E5348}|SV22T1020442.Admin\\SV22T1020442.Admin.csproj|c:\\mac\\home\\documents\\laptrinhweb\\sv22t1020442\\sv22t1020442.admin\\appcodes\\crypthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8BA83108-A16E-4C66-A4C7-84037F2E5348}|SV22T1020442.Admin\\SV22T1020442.Admin.csproj|solutionrelative:sv22t1020442.admin\\appcodes\\crypthelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "CryptHelper.cs",
+              "DocumentMoniker": "C:\\Mac\\Home\\Documents\\LAPTRINHWEB\\SV22T1020442\\SV22T1020442.Admin\\AppCodes\\CryptHelper.cs",
+              "RelativeDocumentMoniker": "SV22T1020442.Admin\\AppCodes\\CryptHelper.cs",
+              "ToolTip": "C:\\Mac\\Home\\Documents\\LAPTRINHWEB\\SV22T1020442\\SV22T1020442.Admin\\AppCodes\\CryptHelper.cs",
+              "RelativeToolTip": "SV22T1020442.Admin\\AppCodes\\CryptHelper.cs",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAQwCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T14:52:15.618Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Mac\\Home\\Documents\\LAPTRINHWEB\\SV22T1020442\\SV22T1020442.Admin\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "SV22T1020442.Admin\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Mac\\Home\\Documents\\LAPTRINHWEB\\SV22T1020442\\SV22T1020442.Admin\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "SV22T1020442.Admin\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-08T14:47:32.124Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }

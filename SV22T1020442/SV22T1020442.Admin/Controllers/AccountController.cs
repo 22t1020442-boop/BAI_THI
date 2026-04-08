@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using SV22T1020442.BusinessLayers;
 using SV22T1020442.Models.Security;
 using System.Threading.Tasks;
+using SV22T1020442.Admin;
 
 namespace SV22T1020442.Admin.Controllers
 {
@@ -111,23 +112,28 @@ namespace SV22T1020442.Admin.Controllers
         {
             try
             {
-                // 1. Lấy thông tin tài khoản đang đăng nhập
-                var userData = User.GetUserData(); // Hoặc cách ông lấy UserData từ Cookie/Session
+                var userData = User.GetUserData();
                 if (userData == null) return RedirectToAction("Login");
 
-                // 2. Kiểm tra mật khẩu mới và xác nhận có khớp không
                 if (string.IsNullOrEmpty(newPassword) || newPassword != confirmPassword)
                 {
                     ModelState.AddModelError("", "Mật khẩu mới không khớp hoặc đang để trống");
                     return View();
                 }
 
-                // 3. Gọi Service để đổi mật khẩu (Cần kiểm tra cả mật khẩu cũ cho an toàn)
-                bool result = await SecurityDataService.ChangePasswordAsync(userData.UserName, newPassword);
+                string hashedNewPassword = CryptHelper.HashMD5(newPassword);
+
+                // 2. Nếu Service kiểm tra mật khẩu cũ, cũng phải băm mật khẩu cũ luôn
+                // string hashedOldPassword = SV22T1020442.BusinessLayers.CryptHelper.HashMD5(oldPassword);
+
+                // Gọi Service với mật khẩu ĐÃ MÃ HÓA
+                bool result = await SecurityDataService.ChangePasswordAsync(userData.UserName, hashedNewPassword);
+
                 if (result)
                 {
-                    TempData["SuccessMessage"] = "Đổi mật khẩu của bạn thành công!";
-                    return View();
+                    // Dùng TempData và Redirect để tránh lỗi Resubmit khi bấm Back/F5
+                    TempData["SuccessMessage"] = "Đổi mật khẩu thành công!";
+                    return RedirectToAction("ChangePassword");
                 }
                 else
                 {

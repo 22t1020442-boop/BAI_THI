@@ -33,3 +33,4 @@ C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.BusinessLayers\obj\D
 C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.BusinessLayers\obj\Debug\net8.0\refint\SV22T1020442.BusinessLayers.dll
 C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.BusinessLayers\obj\Debug\net8.0\SV22T1020442.BusinessLayers.pdb
 C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.BusinessLayers\obj\Debug\net8.0\ref\SV22T1020442.BusinessLayers.dll
+C:\Mac\Home\Documents\LAPTRINHWEB\SV22T1020442\SV22T1020442.BusinessLayers\obj\Debug\net8.0\SV22T1020442.BusinessLayers.sourcelink.json
