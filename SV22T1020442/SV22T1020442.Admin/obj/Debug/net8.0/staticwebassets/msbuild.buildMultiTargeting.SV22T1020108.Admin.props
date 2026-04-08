@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\SV22T1020108.Admin.props" />
+</Project>

@@ -1,0 +1,66 @@
+﻿@model SV22T1020442.Models.Catalog.ProductPhoto
+@{
+    ViewBag.Title = "Xóa hình ảnh sản phẩm";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+
+        <div class="card shadow-sm mt-3 border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Xác nhận xóa hình ảnh
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="alert alert-warning">
+                    Bạn có chắc chắn muốn xóa hình ảnh này không?
+                    Thao tác này <strong>không thể hoàn tác</strong>.
+                </div>
+
+                <div class="text-center mb-3">
+                    <img src="~/images/products/@(string.IsNullOrEmpty(Model.Photo) ? "nophoto.png" : Model.Photo)"
+                         class="img-thumbnail"
+                         style="max-height: 250px;"
+                         onerror="this.src='/images/products/nophoto.png'">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <tr>
+                            <th width="30%">Mô tả ảnh</th>
+                            <td class="text-danger fw-bold">@Model.Description</td>
+                        </tr>
+                        <tr>
+                            <th>Tên file ảnh</th>
+                            <td>@Model.Photo</td>
+                        </tr>
+                        <tr>
+                            <th>Thuộc sản phẩm (ID)</th>
+                            <td>@Model.ProductID</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <form method="post" action="~/Product/DeletePhoto/@Model.ProductID?photoId=@Model.PhotoID">
+                    <div class="text-end mt-3">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Xác nhận xóa
+                        </button>
+
+                        <a href="~/Product/Edit/@Model.ProductID#photos"
+                           class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>
+                            Bỏ qua
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>

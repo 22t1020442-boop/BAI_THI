@@ -1,0 +1,95 @@
+﻿@model SV22T1020442.Models.Sales.OrderViewInfo
+@{
+    ViewBag.Title = "Chi tiết đơn hàng";
+}
+
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold"><i class="bi bi-receipt me-2"></i>CHI TIẾT ĐƠN HÀNG #@Model.OrderID</h3>
+        <a href="~/Order/History" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i> Quay lại lịch sử</a>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Message"]</div>
+    }
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold fs-5">Thông tin giao hàng</div>
+                <div class="card-body">
+                    <p class="mb-2"><strong>Người đặt:</strong> @Model.CustomerName</p>
+                    <p class="mb-2"><strong>SĐT:</strong> @Model.CustomerPhone</p>
+                    <p class="mb-2"><strong>Ngày đặt:</strong> @Model.OrderTime.ToString("dd/MM/yyyy HH:mm")</p>
+                    <p class="mb-2"><strong>Nơi giao:</strong> @Model.DeliveryProvince</p>
+                    <p class="mb-2"><strong>Địa chỉ:</strong> @Model.DeliveryAddress</p>
+
+                    <p class="mb-0 mt-3 d-flex align-items-center">
+                        <strong class="me-2">Trạng thái:</strong>
+                        @{
+                            string statusText = "Không xác định";
+                            string badgeClass = "bg-dark";
+                            int? currentStatus = (int?)Model.Status;
+
+                            if (currentStatus == 1) { statusText = "Đơn hàng mới"; badgeClass = "bg-secondary"; }
+                            else if (currentStatus == 2) { statusText = "Đã duyệt"; badgeClass = "bg-primary"; }
+                            else if (currentStatus == 3) { statusText = "Đang giao hàng"; badgeClass = "bg-warning text-dark"; }
+                            else if (currentStatus == 4) { statusText = "Đã hoàn thành"; badgeClass = "bg-success"; }
+                            else if (currentStatus == -1) { statusText = "Đã hủy"; badgeClass = "bg-danger"; }
+                            else if (currentStatus == -2) { statusText = "Bị từ chối"; badgeClass = "bg-danger"; }
+                        }
+                        <span class="badge @badgeClass fs-6">@statusText</span>
+                    </p>
+
+                    @if (currentStatus == 1 || currentStatus == 2)
+                    {
+                        <hr />
+                        <a href="~/Order/Cancel/@Model.OrderID" class="btn btn-danger w-100 fw-bold"
+                           onclick="return confirm('Bạn có chắc chắn muốn hủy đơn hàng này không?')">
+                            <i class="bi bi-x-circle me-1"></i> HỦY ĐƠN HÀNG
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white fw-bold fs-5">Sản phẩm đã mua</div>
+                <div class="card-body p-0">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">Sản phẩm</th>
+                                <th class="text-center">Đơn giá</th>
+                                <th class="text-center">Số lượng</th>
+                                <th class="text-end pe-3">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewBag.Details != null)
+                            {
+                                decimal total = 0;
+                                foreach (SV22T1020442.Models.Sales.OrderDetailViewInfo item in ViewBag.Details)
+                                {
+                                    total += item.TotalPrice;
+                                    <tr>
+                                        <td class="ps-3">@item.ProductName</td>
+                                        <td class="text-center">@item.SalePrice.ToString("N0")</td>
+                                        <td class="text-center">@item.Quantity</td>
+                                        <td class="text-end fw-bold pe-3">@item.TotalPrice.ToString("N0")</td>
+                                    </tr>
+                                }
+                                <tr class="bg-light">
+                                    <td colspan="3" class="text-end fw-bold fs-5">TỔNG TIỀN:</td>
+                                    <td class="text-end text-danger fw-bold fs-5 pe-3">@total.ToString("N0") đ</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

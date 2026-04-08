@@ -1,0 +1,68 @@
+﻿@model SV22T1020442.Models.Common.PagedResult<SV22T1020442.Models.Sales.OrderViewInfo>
+@{
+    ViewBag.Title = "Theo dõi đơn hàng";
+}
+
+<div class="container my-5">
+    <div class="mb-4">
+        <button type="button" onclick="history.back()" class="btn btn-dark shadow-sm">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại
+        </button>
+    </div>
+
+    <h3 class="fw-bold mb-4"><i class="bi bi-box-seam me-2"></i>ĐƠN MUA CỦA BẠN</h3>
+    @if (Model == null || Model.DataItems == null || Model.DataItems.Count == 0)
+    {
+        <div class="alert alert-secondary text-center py-5">
+            Bạn chưa có đơn hàng nào. <a href="~/Product">Mua sắm ngay!</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-hover shadow-sm bg-white">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Mã đơn</th>
+                        <th>Ngày đặt</th>
+                        <th>Nơi giao</th>
+                        <th>Trạng thái</th>
+                        <th class="text-end">Chi tiết</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.DataItems)
+                    {
+                        <tr>
+                            <td class="fw-bold">#@item.OrderID</td>
+                            <td>@item.OrderTime.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>@item.DeliveryProvince</td>
+
+                            <td>
+                                @{
+                                    string statusText = "Không xác định";
+                                    string badgeClass = "bg-dark";
+
+                                    // Ép kiểu (cast) an toàn từ OrderStatusEnum? sang int?
+                                    int? currentStatus = (int?)item.Status;
+
+                                    if (currentStatus == 1) { statusText = "Đơn hàng mới"; badgeClass = "bg-secondary"; }
+                                    else if (currentStatus == 2) { statusText = "Đã duyệt"; badgeClass = "bg-primary"; }
+                                    else if (currentStatus == 3) { statusText = "Đang giao hàng"; badgeClass = "bg-warning text-dark"; }
+                                    else if (currentStatus == 4) { statusText = "Đã hoàn thành"; badgeClass = "bg-success"; }
+                                    else if (currentStatus == -1) { statusText = "Đã hủy"; badgeClass = "bg-danger"; }
+                                    else if (currentStatus == -2) { statusText = "Bị từ chối"; badgeClass = "bg-danger"; }
+                                }
+                                <span class="badge @badgeClass">@statusText</span>
+                            </td>
+
+                            <td class="text-end">
+                                <a href="~/Order/Details/@item.OrderID" class="btn btn-sm btn-outline-primary">Xem</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

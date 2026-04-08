@@ -1,0 +1,46 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Dùng layout chung của Shop
+}
+
+<div class="row justify-content-center my-5">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-warning">Thaone</h2>
+                    <p class="text-muted">Đăng nhập để trải nghiệm mua sắm</p>
+                </div>
+
+                @Html.ValidationMessage("Error", new { @class = "text-danger d-block mb-3 fw-bold text-center" })
+
+                <form action="~/Account/Login" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tên đăng nhập (Email)</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                            <input type="text" name="username" class="form-control" placeholder="Nhập email của bạn" required autofocus />
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Mật khẩu</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="bi bi-lock"></i></span>
+                            <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu" required />
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 py-2 mb-3 fw-bold text-dark">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Đăng nhập
+                    </button>
+
+                    <div class="text-center mt-3 border-top pt-3">
+                        <span class="text-muted">Bạn chưa có tài khoản? </span>
+                        <a href="~/Account/Register" class="text-decoration-none fw-bold text-warning">Đăng ký ngay</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

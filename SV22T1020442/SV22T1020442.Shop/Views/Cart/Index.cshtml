@@ -1,0 +1,112 @@
+﻿@using SV22T1020442.BusinessLayers
+@model List<SV22T1020442.Shop.Models.CartItem>
+@{
+    ViewBag.Title = "Giỏ hàng";
+}
+
+<div class="mt-2 mb-4">
+    <button type="button" onclick="history.back()" class="btn btn-dark shadow-sm">
+        <i class="bi bi-arrow-left me-1"></i> Tiếp tục mua sắm
+    </button>
+</div>
+
+<h3 class="fw-bold mt-4 mb-4">Giỏ hàng của bạn</h3>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info text-center py-5">
+        <h5>Giỏ hàng đang trống!</h5>
+        <a href="~/Product" class="btn btn-warning mt-3 fw-bold">Tiếp tục mua sắm</a>
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-0 table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="ps-3">Sản phẩm</th>
+                                <th class="text-center">Đơn giá</th>
+                                <th class="text-center" style="width: 150px;">SL</th>
+                                <th class="text-end">Thành tiền</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="ps-3">@item.ProductName</td>
+                                    <td class="text-center text-danger">@item.SalePrice.ToString("N0")</td>
+
+                                    <td class="text-center">
+                                        <div class="input-group input-group-sm mx-auto" style="width: 110px;">
+                                            <a href="~/Cart/Update?id=@item.ProductID&quantity=@(item.Quantity - 1)"
+                                               class="btn btn-outline-secondary @(item.Quantity <= 1 ? "disabled" : "")">
+                                                <i class="bi bi-dash"></i>
+                                            </a>
+
+                                            <span class="form-control text-center fw-bold">@item.Quantity</span>
+
+                                            <a href="~/Cart/Update?id=@item.ProductID&quantity=@(item.Quantity + 1)"
+                                               class="btn btn-outline-secondary">
+                                                <i class="bi bi-plus"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+
+                                    <td class="text-end fw-bold">@item.TotalPrice.ToString("N0")</td>
+                                    <td class="text-center">
+                                        <a href="~/Cart/Remove/@item.ProductID" class="text-danger"><i class="bi bi-trash"></i></a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <a href="~/Cart/Clear" class="text-danger mt-2 d-inline-block" onclick="return confirm('Xác nhận xóa toàn bộ giỏ hàng?')">Xóa toàn bộ giỏ hàng</a>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0">
+
+                <div class="card-header bg-white fw-bold fs-5">Thanh toán</div>
+                <div class="card-body">
+                    <h5 class="text-danger fw-bold text-end mb-3">Tổng: @Model.Sum(x => x.TotalPrice).ToString("N0") đ</h5>
+
+                    <form action="~/Order/Checkout" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Tỉnh/Thành phố</label>
+                            <select class="form-select" name="deliveryProvince" asp-items="@(await SelectListHelper.ProvincesAsync())" required>
+                                <option value="">-- Chọn Tỉnh/Thành phố --</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Địa chỉ nhận hàng</label>
+                            <textarea name="deliveryAddress" class="form-control" rows="2" placeholder="Ví dụ: Số 123, đường ABC..." required></textarea>
+                        </div>
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <button type="submit" class="btn btn-warning w-100 fw-bold fs-5 py-2">ĐẶT MUA NGAY</button>
+                        }
+                        else
+                        {
+                            <div class="alert alert-warning text-center small mb-3">
+                                Vui lòng đăng nhập để đặt hàng
+                            </div>
+                            <a href="~/Account/Login" class="btn btn-primary w-100 fw-bold py-2">ĐĂNG NHẬP</a>
+                        }
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}

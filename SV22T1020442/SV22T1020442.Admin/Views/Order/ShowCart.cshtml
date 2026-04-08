@@ -1,0 +1,104 @@
+﻿@model List<OrderDetailViewInfo>
+@{
+    Layout = null;
+    int stt = 0;
+    decimal totalAmount = 0;
+}
+
+<div class="card card-outline card-success">
+    <div class="card-header">
+        <h5 class="mb-0">
+            <i class="bi bi-cart"></i>
+            Danh sách mặt hàng đã chọn
+        </h5>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-success">
+                <tr>
+                    <th class="text-center">#</th>
+                    <th style="width:auto">Tên hàng</th>
+                    <th class="text-center" style="width:100px">ĐVT</th>
+                    <th class="text-center" style="width:100px">SL</th>
+                    <th class="text-end" style="width:150px">Giá</th>
+                    <th class="text-end" style="width:150px">Thành tiền</th>
+                    <th style="width:80px"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Count > 0)
+                {
+                    foreach (var item in Model)
+                    {
+                        stt += 1;
+                        totalAmount += item.TotalPrice;
+
+                        <tr>
+                            <td class="text-center">@stt</td>
+                            <td>@item.ProductName</td>
+                            <td class="text-center">@item.Unit</td>
+                            <td class="text-center">@item.Quantity</td>
+                            <td class="text-end">@item.SalePrice.ToString("N0")</td>
+                            <td class="text-end">@item.TotalPrice.ToString("N0")</td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm btn-primary"
+                                   href="javascript:void(0)"
+                                   onclick="doOrderAction('@Url.Action("EditCartItem", "Order", new { productId = item.ProductID })')">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a class="btn btn-sm btn-danger"
+                                   href="javascript:void(0)"
+                                   onclick="deleteCartItem(@item.ProductID)">
+                                    <i class="bi bi-dash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Giỏ hàng đang trống</td>
+                    </tr>
+                }
+            </tbody>
+            @if (totalAmount > 0)
+            {
+                <tfoot>
+                    <tr>
+                        <th colspan="5" class="text-end">Tổng cộng:</th>
+                        <th class="text-end text-danger">@totalAmount.ToString("N0")</th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            }
+        </table>
+
+        @if (totalAmount > 0)
+        {
+            <div class="text-end">
+                <a class="btn btn-sm btn-danger mt-2"
+                   href="javascript:void(0)"
+                   onclick="clearCart()">
+                    <i class="bi bi-trash"></i>
+                    Xóa toàn bộ giỏ hàng
+                </a>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    // Hàm bổ trợ để mở Modal sửa số lượng/giá nếu ông dùng hệ thống Modal chung
+    function doOrderAction(url) {
+        $.ajax({
+            url: url,
+            type: "GET",
+            success: function (data) {
+                $("#dialogModal").html(data);
+                $("#dialogModal").modal("show");
+            }
+        });
+    }
+</script>

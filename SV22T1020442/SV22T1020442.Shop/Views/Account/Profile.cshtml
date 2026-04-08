@@ -1,0 +1,66 @@
+﻿@model SV22T1020442.Models.Partner.Customer
+@{
+    ViewBag.Title = "Thông tin cá nhân";
+}
+
+<div class="row mt-4">
+
+    <div class="mt-2 mb-4">
+        <button type="button" onclick="history.back()" class="btn btn-dark shadow-sm">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại
+        </button>
+    </div>
+
+    <div class="col-md-3">
+        <div class="list-group shadow-sm">
+            <a href="~/Account/Profile" class="list-group-item list-group-item-action active bg-warning text-dark border-warning fw-bold">Thông tin cá nhân</a>
+            <a href="~/Account/ChangePassword" class="list-group-item list-group-item-action">Đổi mật khẩu</a>
+            <a href="~/Order/History" class="list-group-item list-group-item-action">Lịch sử mua hàng</a>
+        </div>
+    </div>
+    <div class="col-md-9">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white">
+                <h4 class="mb-0 text-warning fw-bold">Hồ sơ của tôi</h4>
+            </div>
+            <div class="card-body">
+                @if (ViewBag.Message != null)
+                {
+                    <div class="alert alert-success"><i class="bi bi-check-circle"></i> @ViewBag.Message</div>
+                }
+
+                <form action="~/Account/Profile" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Họ và tên</label>
+                        <input type="text" name="CustomerName" value="@Model.CustomerName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Điện thoại</label>
+                        <input type="tel" name="Phone" value="@Model.Phone" class="form-control" required />
+                    </div>
+                    <div class="form-group mb-3">
+                        <label class="fw-bold">Email / Tên đăng nhập:</label>
+                        <input type="email"
+                               class="form-control"
+                               name="Email"
+                               value="@Model.Email"
+                               readonly
+                               style="background-color: #f8f9fa; cursor: not-allowed;" />
+                        <small class="text-muted italic">Email được sử dụng làm tên đăng nhập và không thể thay đổi.</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Địa chỉ</label>
+                        <input type="text" name="Address" value="@Model.Address" class="form-control" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Tỉnh / Thành</label>
+                        <select class="form-select" name="Province" asp-for="Province" asp-items="@(await SelectListHelper.ProvincesAsync())" required>
+                            <option value="">-- Vui lòng chọn Tỉnh/Thành --</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-warning fw-bold text-dark"><i class="bi bi-save"></i> Lưu thay đổi</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

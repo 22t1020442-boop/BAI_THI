@@ -1,0 +1,99 @@
+﻿@using SV22T1020442.Shop.AppCodes
+@model SV22T1020442.Models.Partner.Customer
+@{
+    ViewBag.Title = "Đăng ký tài khoản";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row justify-content-center my-5">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold text-warning">Thaone</h2>
+                    <p class="text-muted">Tạo tài khoản khách hàng mới</p>
+                </div>
+
+                @Html.ValidationMessage("Error", new { @class = "text-danger d-block mb-3 fw-bold text-center" })
+
+                <form action="~/Account/Register" method="post" id="registerForm" novalidate>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Họ và tên</label>
+                            <input type="text" name="CustomerName" value="@Model?.CustomerName" class="form-control" placeholder="Nhập họ tên" required autofocus />
+                            <div class="invalid-feedback">Vui lòng nhập họ và tên</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Điện thoại</label>
+                            <input type="tel" name="Phone" value="@Model?.Phone" class="form-control" placeholder="Nhập số điện thoại" required />
+                            <div class="invalid-feedback">Vui lòng nhập số điện thoại</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Địa chỉ</label>
+                            <input type="text" class="form-control" name="Address" placeholder="Nhập địa chỉ của bạn" required />
+                            <div class="invalid-feedback">Vui lòng nhập địa chỉ cụ thể</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Tỉnh / Thành</label>
+                            <select class="form-select" name="Province" asp-items="@(await SelectListHelper.ProvincesAsync())" required>
+                                <option value="">-- Chọn Tỉnh/Thành --</option>
+                            </select>
+                            <div class="invalid-feedback">Vui lòng chọn tỉnh thành</div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-semibold">Email (Dùng làm tên đăng nhập)</label>
+                            <input type="email" name="Email" value="@Model?.Email" class="form-control" placeholder="Nhập email" required />
+                            <div class="invalid-feedback">Vui lòng nhập email hợp lệ</div>
+                            @Html.ValidationMessage("Email", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-semibold">Mật khẩu</label>
+                            <input type="password" name="password" class="form-control" placeholder="Tạo mật khẩu" required />
+                            <div class="invalid-feedback">Vui lòng tạo mật khẩu</div>
+                        </div>
+
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label fw-semibold">Xác nhận mật khẩu</label>
+                            <input type="password" name="confirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" required />
+                            <div class="invalid-feedback">Vui lòng xác nhận lại mật khẩu</div>
+                            @Html.ValidationMessage("confirmPassword", new { @class = "text-danger small" })
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100 py-2 mb-3 fw-bold text-dark">
+                        <i class="bi bi-person-plus me-1"></i> Đăng ký tài khoản
+                    </button>
+
+                    <div class="text-center mt-3 border-top pt-3">
+                        <span class="text-muted">Đã có tài khoản? </span>
+                        <a href="~/Account/Login" class="text-decoration-none fw-bold text-warning">Đăng nhập ngay</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Đoạn script này giúp kích hoạt class báo lỗi của Bootstrap khi nhấn Submit
+    (function () {
+        'use strict'
+        var form = document.getElementById('registerForm')
+        form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+            }
+            form.classList.add('was-validated')
+        }, false)
+    })()
+</script>

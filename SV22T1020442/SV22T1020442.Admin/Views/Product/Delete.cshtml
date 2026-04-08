@@ -1,0 +1,74 @@
+﻿@model SV22T1020442.Models.Catalog.Product
+@{
+    ViewBag.Title = "Xóa mặt hàng";
+}
+
+<div class="card card-outline card-danger mt-3">
+    <div class="card-header">
+        <h5 class="card-title text-danger">
+            <i class="bi bi-exclamation-triangle"></i> Xác nhận xóa mặt hàng
+        </h5>
+        <div class="card-tools">
+            <form action="~/Product/Delete/@Model.ProductID" method="post" style="display:inline">
+                <button type="submit" class="btn btn-sm btn-danger">
+                    <i class="bi bi-trash"></i> Xóa
+                </button>
+            </form>
+            <a href="~/Product" class="btn btn-sm btn-secondary">
+                <i class="bi bi-arrow-left"></i> Quay lại
+            </a>
+        </div>
+    </div>
+
+    <div class="card-body">
+        <div class="alert alert-warning">
+            <i class="bi bi-info-circle me-2"></i> Bạn có chắc chắn muốn xóa mặt hàng sau không?
+        </div>
+
+        <div class="row">
+            <div class="col-md-8">
+                <table class="table table-borderless">
+                    <tr>
+                        <th style="width: 30%">Tên mặt hàng:</th>
+                        <td class="fw-bold text-primary">@Model.ProductName</td>
+                    </tr>
+                    <tr>
+                        <th>Đơn vị tính:</th>
+                        <td>@Model.Unit</td>
+                    </tr>
+                    <tr>
+                        <th>Giá bán:</th>
+                        <td class="text-danger fw-bold">@Model.Price.ToString("N0") đ</td>
+                    </tr>
+                    <tr>
+                        <th>Trạng thái:</th>
+                        <td>
+                            @if (Model.IsSelling)
+                            {
+                                <span class="badge bg-success">Đang bán</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Ngừng kinh doanh</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>Mô tả:</th>
+                        <td>@Model.ProductDescription</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="col-md-4 text-center align-self-center">
+                <div class="p-2 border rounded bg-light">
+                    <img src="~/images/products/@(string.IsNullOrEmpty(Model.Photo) ? "nophoto.png" : Model.Photo)"
+                         class="img-fluid"
+                         style="max-height: 250px;"
+                         onerror="this.src='/images/products/nophoto.png'"
+                         alt="Ảnh sản phẩm" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

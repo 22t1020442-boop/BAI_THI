@@ -1,0 +1,59 @@
+﻿@model SV22T1020442.Models.Catalog.ProductAttribute
+@{
+    ViewBag.Title = "Xóa thuộc tính sản phẩm";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+
+        <div class="card shadow-sm mt-3 border-danger">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">
+                    <i class="bi bi-exclamation-triangle me-2"></i>
+                    Xác nhận xóa thuộc tính sản phẩm
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="alert alert-warning">
+                    Bạn có chắc chắn muốn xóa thuộc tính này không?
+                    Thao tác này <strong>không thể hoàn tác</strong>.
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle">
+                        <tr>
+                            <th width="30%" class="bg-light">Mã sản phẩm</th>
+                            <td>@Model.ProductID</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Tên thuộc tính</th>
+                            <td class="text-danger fw-bold">@Model.AttributeName</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Giá trị</th>
+                            <td>@Model.AttributeValue</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <form method="post" action="~/Product/DeleteAttribute/@Model.ProductID?attributeId=@Model.AttributeID">
+                    <div class="text-end mt-3">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Xác nhận xóa
+                        </button>
+
+                        <a href="~/Product/Edit/@Model.ProductID#attributes"
+                           class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-left me-1"></i>
+                            Bỏ qua
+                        </a>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>

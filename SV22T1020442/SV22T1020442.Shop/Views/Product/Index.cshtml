@@ -1,0 +1,167 @@
+﻿@model SV22T1020442.Models.Common.PagedResult<SV22T1020442.Models.Catalog.Product>
+@{
+    ViewBag.Title = "Sản phẩm";
+}
+
+<div class="container my-4">
+    <div class="mt-2 mb-4">
+        <button type="button" onclick="history.back()" class="btn btn-dark shadow-sm">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại
+        </button>
+    </div>
+
+    <h3 class="text-warning fw-bold mb-4 text-uppercase">Danh mục sản phẩm</h3>
+
+    <form id="formSearch" action="~/Product" method="get" class="row g-2 mb-5 bg-white p-3 shadow-sm rounded align-items-center">
+
+        <input type="hidden" name="Page" id="pageNumber" value="@Model.Page" />
+
+
+        <div class="col-md-3">
+            <select name="CategoryID" class="form-select border-warning shadow-none">
+                <option value="0">-- Tất cả loại hàng --</option>
+                @if (ViewBag.Categories != null)
+                {
+                    foreach (var c in ViewBag.Categories)
+                    {
+                        
+                        if (Context.Request.Query["CategoryID"] == c.CategoryID.ToString())
+                        {
+                            <option value="@c.CategoryID" selected>@c.CategoryName</option>
+                        }
+                        else
+                        {
+                            <option value="@c.CategoryID">@c.CategoryName</option>
+                        }
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <input type="text" name="SearchValue" class="form-control border-warning shadow-none"
+                   placeholder="Tìm tên sản phẩm..." value="@Context.Request.Query["SearchValue"]" />
+        </div>
+
+        <div class="col-md-2">
+            <input type="number" name="MinPrice" class="form-control border-warning shadow-none"
+                   placeholder="Giá từ..." min="0" value="@Context.Request.Query["MinPrice"]" />
+        </div>
+
+        <div class="col-md-2">
+            <input type="number" name="MaxPrice" class="form-control border-warning shadow-none"
+                   placeholder="Đến giá..." min="0" value="@Context.Request.Query["MaxPrice"]" />
+        </div>
+
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-warning w-100 fw-bold shadow-none text-dark">
+                <i class="bi bi-search me-1"></i> TÌM KIẾM
+            </button>
+        </div>
+    </form>
+
+    <div class="row g-4">
+        @if (Model.DataItems != null && Model.DataItems.Count > 0)
+        {
+            foreach (var item in Model.DataItems)
+            {
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm product-card p-3">
+                        <a href="~/Product/Details/@item.ProductID" class="text-decoration-none text-dark">
+                            <img src="~/images/products/@(string.IsNullOrEmpty(item.Photo) ? "nophoto.png" : item.Photo)"
+                                 onerror="this.onerror=null;this.src='https://fakeimg.pl/300x300/?text=Thaone'"
+                                 class="card-img-top" style="height: 180px; object-fit: contain;" />         
+                                 <div class="card-body text-center p-2">
+                                <h6 class="fw-bold text-truncate" style="height: 40px;">@item.ProductName</h6>
+                                <p class="text-danger fw-bold mb-3">@item.Price.ToString("N0") đ</p>
+                            </div>
+                        </a>
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <form action="~/Cart/Add" method="post" class="mt-auto">
+                                <input type="hidden" name="id" value="@item.ProductID" />
+                                <input type="hidden" name="quantity" value="1" />
+                                <button type="submit" class="btn btn-outline-warning btn-sm w-100 fw-bold">
+                                    <i class="bi bi-cart-plus me-1"></i> THÊM VÀO GIỎ
+                                </button>
+                            </form>
+                        }
+                        else
+                        {
+                            <div class="mt-auto">
+                                <a href="~/Account/Login" class="btn btn-outline-secondary btn-sm w-100 fw-bold">
+                                    <i class="bi bi-person-lock me-1"></i> ĐĂNG NHẬP ĐỂ MUA
+                                </a>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center my-5">
+                <div class="alert alert-secondary p-5 shadow-sm">
+                    <i class="bi bi-search-heart text-warning display-1 mb-3"></i>
+                    <p class="text-muted fs-5">Không tìm thấy sản phẩm nào phù hợp.</p>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="mt-4 d-flex justify-content-center">
+    <ul class="pagination">
+        <li class="page-item @(Model.Page == 1 ? "disabled" : "")">
+            <a class="page-link" href="javascript:void(0)" onclick="goToPage(@(Model.Page - 1))">Trước</a>
+        </li>
+
+        @{
+            int currentPage = Model.Page;
+            int totalPages = Model.PageCount;
+            // Số lượng nút lân cận bên trái và phải của trang hiện tại muốn hiển thị
+            int delta = 2;
+
+            // Cờ đánh dấu để biết khi nào in ra dấu "..."
+            bool leftDotsRendered = false;
+            bool rightDotsRendered = false;
+
+            for (int p = 1; p <= totalPages; p++)
+            {
+                if (p == 1 || p == totalPages || (p >= currentPage - delta && p <= currentPage + delta))
+                {
+                    <li class="page-item @(p == currentPage ? "active" : "")">
+                        <a class="page-link" href="javascript:void(0)" onclick="goToPage(@p)">@p</a>
+                    </li>
+                }
+                else
+                {
+                    if (p < currentPage - delta && !leftDotsRendered)
+                    {
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                        leftDotsRendered = true;
+                    }
+                    else if (p > currentPage + delta && !rightDotsRendered)
+                    {
+                        <li class="page-item disabled"><span class="page-link">...</span></li>
+                        rightDotsRendered = true;
+                    }
+                }
+            }
+        }
+
+        <li class="page-item @(Model.Page == totalPages ? "disabled" : "")">
+            <a class="page-link" href="javascript:void(0)" onclick="goToPage(@(Model.Page + 1))">Sau</a>
+        </li>
+    </ul>
+</div>
+@section Scripts {
+    <script>
+        function goToPage(page) {
+            document.getElementById("pageNumber").value = page;
+            
+            document.getElementById("formSearch").submit();
+        }
+    </script>
+}

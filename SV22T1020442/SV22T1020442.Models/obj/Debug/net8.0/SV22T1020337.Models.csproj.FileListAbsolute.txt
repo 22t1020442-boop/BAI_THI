@@ -1,0 +1,12 @@
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\bin\Debug\net8.0\SV22T1020337.Models.deps.json
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\bin\Debug\net8.0\SV22T1020337.Models.dll
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\bin\Debug\net8.0\SV22T1020337.Models.pdb
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\obj\Debug\net8.0\SV22T1020337.Models.GeneratedMSBuildEditorConfig.editorconfig
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\obj\Debug\net8.0\SV22T1020337.Models.AssemblyInfoInputs.cache
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\obj\Debug\net8.0\SV22T1020337.Models.AssemblyInfo.cs
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\obj\Debug\net8.0\SV22T1020337.Models.csproj.CoreCompileInputs.cache
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\obj\Debug\net8.0\SV22T1020337.Models.sourcelink.json
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\obj\Debug\net8.0\SV22T1020337.Models.dll
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\obj\Debug\net8.0\refint\SV22T1020337.Models.dll
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\obj\Debug\net8.0\SV22T1020337.Models.pdb
+E:\LapTrinhWebHK8\SV22T1020337\SV22T1020337.Models\obj\Debug\net8.0\ref\SV22T1020337.Models.dll

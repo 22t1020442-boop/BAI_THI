@@ -1,0 +1,83 @@
+﻿@model SV22T1020442.Models.Catalog.Product
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+}
+
+<div class="container my-5">
+    <div class="mb-4">
+        <button type="button" onclick="history.back()" class="btn btn-dark shadow-sm">
+            <i class="bi bi-arrow-left me-1"></i> Quay lại
+        </button>
+    </div>
+
+    <div class="row g-5">
+        <div class="col-md-5">
+            <div class="text-center mb-3 border rounded p-3 shadow-sm bg-white">
+                <img src="~/images/products/@(string.IsNullOrEmpty(Model.Photo) ? "nophoto.png" : Model.Photo)"
+                     onerror="this.onerror=null; this.src='/images/products/nophoto.png';"
+                     class="img-fluid rounded" style="max-height: 400px; object-fit: contain;" id="mainImage" />
+            </div>
+
+            @if (ViewBag.Photos != null)
+            {
+                <div class="d-flex flex-wrap gap-2 justify-content-center">
+                    <img src="~/images/products/@(string.IsNullOrEmpty(Model.Photo) ? "nophoto.png" : Model.Photo)"
+                         onerror="this.onerror=null; this.src='/images/products/nophoto.png';"
+                         class="border rounded p-1" style="width: 80px; height: 80px; object-fit: contain; cursor: pointer;"
+                         onclick="document.getElementById('mainImage').src=this.src" title="Ảnh chính" />
+
+                    @foreach (SV22T1020442.Models.Catalog.ProductPhoto photo in ViewBag.Photos)
+                    {
+                        <img src="~/images/products/@(string.IsNullOrEmpty(photo.Photo) ? "nophoto.png" : photo.Photo)"
+                             onerror="this.onerror=null; this.src='/images/products/nophoto.png';"
+                             class="border rounded p-1" style="width: 80px; height: 80px; object-fit: contain; cursor: pointer;"
+                             onclick="document.getElementById('mainImage').src=this.src" title="Ảnh phụ" />
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="col-md-7">
+            <h2 class="fw-bold text-dark mb-2">@Model.ProductName</h2>
+
+            <div class="mb-3">
+                <span class="badge bg-warning text-dark fs-6 px-3 py-2">
+                    <i class="bi bi-tag-fill me-1"></i> Đơn vị tính: @Model.Unit
+                </span>
+            </div>
+
+            <h2 class="text-danger fw-bold mb-4">@Model.Price.ToString("N0") đ</h2>
+
+            <p class="mb-4 text-secondary" style="white-space: pre-line; line-height: 1.6;">
+                @Model.ProductDescription
+            </p>
+
+            <form action="~/Cart/Add" method="post" class="d-flex align-items-center mb-5 bg-light p-3 rounded border shadow-sm">
+                <input type="hidden" name="id" value="@Model.ProductID" />
+                <label class="fw-bold me-3 text-dark">Số lượng:</label>
+                <input type="number" name="quantity" value="1" min="1" class="form-control text-center me-3 border-warning" style="width: 90px;" />
+                <button type="submit" class="btn btn-warning btn-lg fw-bold px-4 flex-grow-1 shadow-none">
+                    <i class="bi bi-cart-plus me-2"></i> THÊM VÀO GIỎ HÀNG
+                </button>
+            </form>
+
+            @if (ViewBag.Attributes != null)
+            {
+                <h5 class="fw-bold mb-3 border-bottom pb-2 text-uppercase text-dark">
+                    <i class="bi bi-list-stars me-2 text-warning"></i>Thông số kỹ thuật
+                </h5>
+                <table class="table table-bordered table-striped table-hover shadow-sm">
+                    <tbody>
+                        @foreach (var attr in ViewBag.Attributes)
+                        {
+                            <tr>
+                                <td class="fw-bold bg-light text-dark" style="width: 35%">@attr.AttributeName</td>
+                                <td class="text-secondary">@attr.AttributeValue</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>
